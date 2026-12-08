@@ -28,7 +28,16 @@ These rules add to `WRITING.md`. Every public item has a doc comment, in this or
 
 A doc comment keeps one point of view. An enum variant's doc is a noun phrase or a short statement, not "This error occurs when". A field's doc is a sentence in the same voice as a summary. Link an item with an intra-doc link, ``[`Type`]``, not a URL.
 
-A program's module doc says what the program checks, as a numbered list when it checks more than two things, and how to run it. The mechanism goes in a `//` comment beside the code it explains.
+The module doc of a library crate's root or of a public module opens with its summary sentence. These sections follow, in this order, each only when it has a body:
+
+- `# Overview`: what the module is for, and its parts, in one paragraph. It links the ADR for the design, where one exists, and does not repeat the ADR's reasons.
+- `# Usage`: the steps that a caller takes, as a numbered list. Each step links the item that the caller uses.
+- `# Examples`: a short example that shows more than the item docs show, such as a construction that takes several calls.
+- `# Limits`: what the module does not support.
+
+A module doc does not repeat an item's doc. It links the item. The mechanism goes in a `//` comment beside the code it explains.
+
+A program's module doc does not have these sections. It says what the program checks, as a numbered list when it checks more than two things, and how to run it.
 
 Before:
 
